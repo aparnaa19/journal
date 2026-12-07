@@ -1,5 +1,5 @@
-# Elastic Siem Home Lab
-display_title: Elastic Siem Home Lab
+# Elastic SIEM Home Lab
+display_title: Elastic SIEM Home Lab
 skills: 
 tools: 
 

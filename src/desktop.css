@@ -1,0 +1,982 @@
+/* ════════════════════════════════════════════════════════════
+   Home page first screen as a desktop (Desktop.jsx)
+   ════════════════════════════════════════════════════════════ */
+
+.hero-snap.has-desktop { justify-content: flex-end; padding-bottom: 18px; }
+.hero-snap.has-desktop .scroll-hint { display: none; }
+
+
+.dt {
+  --dt-font: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --w-bg: #FFFFFF;
+  --w-bar: #F3F3F3;
+  --w-accent: #005FB8;
+  --w-line: rgba(0, 0, 0, 0.08);
+  --w-text: #1B1B1B;
+  --w-muted: #5C5C5C;
+  --w-hover: rgba(0, 0, 0, 0.055);
+  --tb-bg: rgba(243, 243, 243, 0.85);
+  --menu-bg: rgba(243, 243, 243, 0.93);
+
+  position: relative;
+  width: 100%;
+  height: calc(100vh - var(--topbar-h) - 26px);
+  min-height: 600px;
+  max-height: 940px;
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 14px;
+  box-shadow: 0 30px 80px rgba(10, 35, 75, 0.22), 0 4px 14px rgba(10, 35, 75, 0.10);
+  color: var(--w-text);
+  font-family: var(--dt-font);
+  isolation: isolate;
+  animation: dt-on 700ms var(--ease-soft, ease-out) both;
+}
+.theme-dark .dt {
+  --w-bg: #202020;
+  --w-bar: #2B2B2B;
+  --w-accent: #60CDFF;
+  --w-line: rgba(255, 255, 255, 0.08);
+  --w-text: #F2F2F2;
+  --w-muted: #B5B5B5;
+  --w-hover: rgba(255, 255, 255, 0.07);
+  --tb-bg: rgba(32, 32, 32, 0.86);
+  --menu-bg: rgba(40, 40, 40, 0.95);
+  border-color: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+}
+@keyframes dt-on { from { opacity: 0; transform: scale(0.985); } }
+html[data-vt] .dt { animation: none; }
+
+/* ── Wallpaper ── */
+.dt-wall { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; }
+.dtw-b0 { stop-color: #8DB8EA; }
+.dtw-b1 { stop-color: #4A86D4; }
+.dtw-b2 { stop-color: #1C5AAE; }
+.dtw-r1a { stop-color: #BFE6FF; stop-opacity: 0.85; }
+.dtw-r1b { stop-color: #2B88D8; stop-opacity: 0.25; }
+.dtw-r2a { stop-color: #0A3F86; stop-opacity: 0.95; }
+.dtw-r2b { stop-color: #7CC8FF; stop-opacity: 0.55; }
+.dtw-g0 { stop-color: #D6F0FF; stop-opacity: 0.55; }
+.dtw-g1 { stop-color: #D6F0FF; stop-opacity: 0; }
+.dtw-line { stroke: rgba(230, 245, 255, 0.4); stroke-width: 1.4; }
+.theme-dark .dtw-b0 { stop-color: #0F2A52; }
+.theme-dark .dtw-b1 { stop-color: #081A38; }
+.theme-dark .dtw-b2 { stop-color: #030B1C; }
+.theme-dark .dtw-r1a { stop-color: #3A9BF0; stop-opacity: 0.55; }
+.theme-dark .dtw-r1b { stop-color: #0A4A9E; stop-opacity: 0.15; }
+.theme-dark .dtw-r2a { stop-color: #020814; stop-opacity: 0.95; }
+.theme-dark .dtw-r2b { stop-color: #1D6FC9; stop-opacity: 0.45; }
+.theme-dark .dtw-g0 { stop-color: #2F8BE6; stop-opacity: 0.35; }
+.theme-dark .dtw-g1 { stop-color: #2F8BE6; stop-opacity: 0; }
+.theme-dark .dtw-line { stroke: rgba(140, 200, 255, 0.22); }
+
+/* ── Desktop icons ── */
+.dt-icons {
+  position: absolute;
+  top: 14px;
+  left: 12px;
+  z-index: 1;
+  display: grid;
+  gap: 4px;
+}
+.dt-icon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  width: 86px;
+  padding: 8px 4px 7px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: none;
+  color: #fff;
+  cursor: default;
+  font: inherit;
+  font-size: 12px;
+  line-height: 1.25;
+  text-align: center;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
+}
+.dt-icon:hover { background: rgba(255, 255, 255, 0.16); }
+.dt-icon.is-picked { border-color: rgba(255, 255, 255, 0.45); background: rgba(255, 255, 255, 0.26); }
+.dt-icon:focus-visible { outline: 1px dashed #fff; outline-offset: -3px; }
+
+/* ── App icons ── */
+.dt-app { display: inline-grid; flex: none; place-items: center; width: 18px; height: 18px; border-radius: 5px; color: #fff; }
+.dt-app svg { width: 12px; height: 12px; }
+.dt-app.is-big { width: 44px; height: 44px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25); }
+.dt-app.is-big svg { width: 28px; height: 28px; }
+.dt-app-folder, .dt-app-doc { border-radius: 0; box-shadow: none !important; }
+.dt-app-folder svg, .dt-app-doc svg { width: 20px; height: 20px; }
+.dt-app-folder.is-big svg { width: 50px; height: 50px; }
+.dt-app-folder.is-big { filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.3)); }
+.dt-app-notepad { background: linear-gradient(160deg, #5B8DEF, #3E6CD0); }
+.dt-app-radar { background: linear-gradient(160deg, #D06C86, #7C1D3F); }
+.dt-app-matrix { background: linear-gradient(160deg, #E8AB4A, #C07A1C); }
+.dt-app-code { background: linear-gradient(160deg, #4B5563, #1F2937); }
+.dt-app-start { width: 22px; height: 22px; border-radius: 6px; background: linear-gradient(150deg, #2B88D8, #005FB8); }
+.dt-app-start svg { width: 22px; height: 22px; }
+.dt-app-start text { fill: #fff; font-family: "Playfair Display", Georgia, serif; font-size: 15px; font-weight: 700; }
+
+/* ── Windows ── */
+.dw {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--w-line);
+  border-radius: 8px;
+  background: var(--w-bg);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.10), 0 16px 40px rgba(0, 0, 0, 0.18);
+  transform: translate(var(--dx), var(--dy));
+  transition: opacity 200ms ease, transform 260ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 200ms ease, visibility 0s;
+}
+.dw.is-active { box-shadow: 0 4px 10px rgba(0, 0, 0, 0.14), 0 32px 70px rgba(0, 0, 0, 0.32); }
+.dw.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate(var(--dx), calc(var(--dy) + 90px)) scale(0.86);
+  transition: opacity 180ms ease, transform 240ms ease-in, visibility 0s 240ms;
+}
+html.dw-dragging .dw { transition: none; }
+html.dw-dragging, html.dw-dragging * { cursor: default !important; user-select: none; }
+
+.dw-about { top: 6%; left: max(8%, 124px); width: min(50%, 900px); }
+.dw-radar { top: 9%; right: 4%; width: min(34%, 580px); }
+@keyframes dw-open { from { opacity: 0; transform: translate(var(--dx), calc(var(--dy) + 26px)) scale(0.95); } }
+html[data-vt] .dw-about, html[data-vt] .dw-radar { animation: none; }
+
+.dw.is-max { top: 0; right: 0; bottom: 48px; left: 0; width: auto; border-radius: 0; transform: none; }
+.dw.is-max .dw-body { overflow: auto; }
+.dw.is-max .dw-body > * { margin: auto; }
+
+.dw-titlebar {
+  display: flex;
+  align-items: center;
+  height: 34px;
+  padding-left: 12px;
+  background: var(--w-bar);
+  flex: none;
+  user-select: none;
+  touch-action: none;
+}
+.dw-title {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 12px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  transition: opacity 160ms ease;
+}
+.dw:not(.is-active) .dw-title { opacity: 0.55; }
+.dw-ctl { display: flex; align-self: stretch; margin-left: auto; }
+.dw-ctl button {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  border: 0;
+  background: none;
+  color: var(--w-text);
+  cursor: default;
+  transition: background 120ms ease;
+}
+.dw-ctl svg { width: 10px; height: 10px; fill: none; stroke: currentColor; stroke-width: 1; }
+.dw-ctl button:hover { background: var(--w-hover); }
+.dw-ctl .dw-close:hover { background: #C42B1C; color: #fff; }
+.dw-ctl button:focus-visible { outline: 2px solid var(--w-accent); outline-offset: -2px; }
+
+.dw-menubar { display: flex; gap: 2px; padding: 2px 6px; background: var(--w-bar); border-bottom: 1px solid var(--w-line); font-size: 12.5px; flex: none; }
+.dw-menubar span { padding: 4px 10px; border-radius: 4px; }
+.dw-statusbar {
+  display: flex;
+  height: 26px;
+  border-top: 1px solid var(--w-line);
+  background: var(--w-bar);
+  color: var(--w-muted);
+  font-size: 11.5px;
+  flex: none;
+}
+.dw-statusbar span { display: flex; align-items: center; padding: 0 14px; border-left: 1px solid var(--w-line); }
+.dw-statusbar span:first-child { margin-right: auto; border-left: 0; }
+
+.dw-body { display: flex; flex: 1; min-height: 0; }
+.dw-body > * { flex: 1; min-width: 0; }
+
+/* The intro reads like a document in the text window */
+.dw-about .hero-left { max-width: none; gap: 16px; padding: 30px 40px 34px; font-family: var(--font-body); }
+.dw-about .hero-headline { font-size: clamp(32px, 3.2vw, 50px); }
+.dw-radar .hero-right { padding: 14px 18px 18px; animation: none; }
+.dw-radar .skill-radar-wrap { max-width: 470px; }
+@media (max-height: 820px) and (min-width: 1024px) {
+  .dw-about .hero-left { gap: 12px; padding: 22px 34px 24px; }
+  .dw-about .hero-headline { font-size: clamp(30px, 2.8vw, 42px); }
+  .dw-about .hero-desc { font-size: 15px; }
+  .dw-radar .skill-radar-wrap { max-width: 330px; }
+  .dw-about { top: 4%; }
+}
+
+/* ── Taskbar ── */
+.dt-taskbar {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 50;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  height: 48px;
+  padding: 0 10px;
+  border-top: 1px solid var(--w-line);
+  background: var(--tb-bg);
+  -webkit-backdrop-filter: blur(30px) saturate(1.6);
+  backdrop-filter: blur(30px) saturate(1.6);
+}
+.dt-taskbar button { font: inherit; color: inherit; border: 0; background: none; cursor: default; }
+.dt-tb-center { display: flex; align-items: center; gap: 4px; }
+.dt-tb-right { display: flex; align-items: center; justify-content: flex-end; gap: 6px; }
+.dt-tb {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 5px;
+  transition: background 120ms ease;
+}
+.dt-tb:hover, .dt-tb.is-on { background: var(--w-hover); }
+.dt-tb .dt-app { width: 24px; height: 24px; border-radius: 6px; }
+.dt-tb .dt-app svg { width: 15px; height: 15px; }
+.dt-tb .dt-app-folder svg { width: 26px; height: 26px; }
+.dt-tb .dt-app-start svg { width: 24px; height: 24px; }
+.dt-tb.is-running::after {
+  content: "";
+  position: absolute;
+  bottom: 2px;
+  left: 50%;
+  width: 6px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--w-muted);
+  transform: translateX(-50%);
+  transition: width 200ms ease, background 200ms ease;
+}
+.dt-tb.is-front { background: var(--w-hover); }
+.dt-tb.is-front::after { width: 16px; background: var(--w-accent); }
+.dt-tb:focus-visible, .dt-searchpill:focus-visible, .dt-widget:focus-visible { outline: 2px solid var(--w-accent); outline-offset: -2px; }
+
+.dt-searchpill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 190px;
+  height: 34px;
+  margin: 0 4px;
+  padding: 0 14px;
+  border: 1px solid var(--w-line) !important;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--w-bg) 70%, transparent) !important;
+  color: var(--w-muted) !important;
+  font-size: 12.5px !important;
+}
+.dt-glyph { width: 16px; height: 16px; }
+.dt-widget { display: flex; align-items: center; gap: 9px; height: 40px; padding: 0 10px; border-radius: 5px; text-align: left; transition: background 120ms ease; }
+.dt-widget:hover { background: var(--w-hover); }
+.dt-widget .dt-shield { width: 22px; height: 22px; color: var(--w-accent); }
+.dt-widget span { display: flex; flex-direction: column; line-height: 1.2; }
+.dt-widget b { font-size: 12.5px; font-weight: 600; }
+.dt-widget small { color: var(--w-muted); font-size: 11px; }
+.dt-tray { display: flex; gap: 8px; padding: 0 6px; color: var(--w-text); }
+.dt-tray .dt-glyph { width: 15px; height: 15px; }
+.dt-clock { display: flex; flex-direction: column; align-items: flex-end; padding: 0 6px; font-size: 11.5px; line-height: 1.35; }
+
+/* ── Start menu ── */
+.dt-start {
+  position: absolute;
+  bottom: 58px;
+  left: 50%;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  width: min(620px, calc(100% - 24px));
+  max-height: calc(100% - 70px);
+  overflow: hidden;
+  border: 1px solid var(--w-line);
+  border-radius: 10px;
+  background: var(--menu-bg);
+  -webkit-backdrop-filter: blur(40px) saturate(1.6);
+  backdrop-filter: blur(40px) saturate(1.6);
+  box-shadow: 0 26px 64px rgba(0, 0, 0, 0.32);
+  transform: translateX(-50%);
+  animation: dt-start-in 240ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes dt-start-in { from { opacity: 0; transform: translate(-50%, 22px); } }
+.dt-start button { font: inherit; color: inherit; border: 0; background: none; cursor: default; text-align: left; }
+.dt-sm-search { position: relative; display: block; margin: 22px 28px 6px; }
+.dt-sm-search .dt-glyph { position: absolute; top: 50%; left: 14px; color: var(--w-muted); transform: translateY(-50%); }
+.dt-sm-search input {
+  width: 100%;
+  height: 36px;
+  padding: 0 14px 0 40px;
+  border: 1px solid var(--w-line);
+  border-bottom: 2px solid var(--w-accent);
+  border-radius: 999px;
+  background: var(--w-bg);
+  color: var(--w-text);
+  font: inherit;
+  font-size: 13px;
+  outline: 0;
+}
+.dt-sm-section { padding: 14px 28px 4px; overflow-y: auto; }
+.dt-sm-head { display: flex; align-items: center; justify-content: space-between; margin: 0 6px 10px; font-size: 13px; font-weight: 600; }
+.dt-sm-head button { padding: 3px 10px; border-radius: 4px; background: color-mix(in srgb, var(--w-bg) 70%, transparent) !important; font-size: 12px; font-weight: 500; }
+.dt-sm-head button:hover { background: var(--w-hover) !important; }
+.dt-sm-pinned { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
+.dt-sm-pinned button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 4px 10px;
+  border-radius: 6px;
+  font-size: 11.5px;
+  line-height: 1.25;
+  text-align: center;
+  transition: background 120ms ease;
+}
+.dt-sm-pinned button:hover, .dt-sm-list button:hover { background: var(--w-hover); }
+.dt-pin { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 8px; background: linear-gradient(150deg, #2B88D8, #005FB8); color: #fff; box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2); }
+.dt-pin svg { width: 18px; height: 18px; }
+.dt-pin.is-matrix { background: linear-gradient(160deg, #E8AB4A, #C07A1C); }
+/* about-me.txt and skills-radar.exe: their own app tile fills the pin */
+.dt-pin.is-app { background: none; box-shadow: none; }
+.dt-pin.is-app .dt-app { width: 34px; height: 34px; border-radius: 8px; box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2); }
+.dt-pin.is-app .dt-app svg { width: 18px; height: 18px; }
+.dt-sm-list { display: grid; gap: 2px; }
+.dt-sm-list.is-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.dt-sm-list button { display: flex; align-items: center; gap: 12px; padding: 8px 10px; border-radius: 6px; min-width: 0; transition: background 120ms ease; }
+.dt-sm-list button > span:last-child { display: flex; flex-direction: column; min-width: 0; }
+.dt-sm-list b { overflow: hidden; font-size: 12.5px; font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
+.dt-sm-list small { color: var(--w-muted); font-size: 11.5px; }
+.dt-sm-list .dt-app-doc svg { width: 26px; height: 26px; }
+.dt-sm-list .dt-app-doc { width: 26px; height: 26px; }
+.dt-sm-empty { margin: 6px; color: var(--w-muted); font-size: 12.5px; }
+.dt-sm-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 12px;
+  padding: 12px 28px 12px 34px;
+  border-top: 1px solid var(--w-line);
+  background: color-mix(in srgb, var(--w-bar) 70%, transparent);
+  font-size: 12.5px;
+}
+.dt-user { display: flex; align-items: center; gap: 10px; }
+.dt-avatar { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: linear-gradient(150deg, #2B88D8, #005FB8); color: #fff; font-family: "Playfair Display", Georgia, serif; font-weight: 700; }
+.dt-power { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 6px; }
+.dt-power:hover { background: var(--w-hover); }
+.dt-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ── Phones, tablets and touch screens: windows stack, no dragging ── */
+@media not all and (min-width: 1024px) and (hover: hover) {
+  .hero-snap.has-desktop { padding-bottom: 40px; }
+  .dt { height: auto; min-height: 0; max-height: none; padding: 14px 12px 62px; }
+  .dt-icons { position: relative; top: 0; left: 0; display: flex; flex-wrap: wrap; justify-content: center; margin-bottom: 10px; }
+  .dt-icon { width: 78px; }
+  .dw, .dw-about, .dw-radar { position: relative; inset: auto; width: auto; margin-bottom: 12px; transform: none; }
+  .dw.is-hidden { display: none; }
+  .dw-maxbtn { display: none !important; }
+  .dw-about .hero-left { padding: 22px 20px 24px; }
+  .dw-statusbar span:not(:first-child):not(:last-child) { display: none; }
+  .dt-tb-left, .dt-searchpill, .dt-tray { display: none !important; }
+  .dt-taskbar { grid-template-columns: 1fr auto; }
+  .dt-tb-center { justify-content: flex-start; }
+  .dt-sm-pinned { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .dt-sm-list.is-two { grid-template-columns: minmax(0, 1fr); }
+  .dt-sm-search, .dt-sm-section { margin-left: 16px; margin-right: 16px; padding-left: 0; padding-right: 0; }
+  .dt-sm-foot { padding: 12px 16px; }
+  .dt-start { bottom: 56px; max-height: min(560px, calc(100vh - 140px)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dt, .dt-start { animation: none; }
+}
+
+/* ── Mac-style open and minimise ──
+   A window shrinks into its taskbar icon, its lower edge pinching in first
+   like the macOS genie effect, and springs back out of the icon when opened. */
+/* window animations play even with reduced motion turned on (owner's choice) */
+@media (min-width: 1024px) and (hover: hover) {
+  /* Resting shape and funnel shape have the same 12 points, so one morphs smoothly into the other.
+     The funnel's sides curve in toward the exact spot (--gf) above the icon, then the window slides
+     down into the icon and ends at exactly the icon's size (--gsx, --gsy). */
+  .dw {
+    clip-path: polygon(
+      -80px -80px, -80px 20%, -80px 40%, -80px 60%, -80px 80%, -80px calc(100% + 100px),
+      calc(100% + 80px) calc(100% + 100px), calc(100% + 80px) 80%, calc(100% + 80px) 60%,
+      calc(100% + 80px) 40%, calc(100% + 80px) 20%, calc(100% + 80px) -80px);
+    transition:
+      transform 600ms cubic-bezier(0.2, 0.85, 0.25, 1),
+      clip-path 480ms cubic-bezier(0.3, 0.6, 0.25, 1) 170ms,
+      opacity 90ms linear,
+      box-shadow 400ms ease,
+      filter 500ms cubic-bezier(0.4, 0, 0.2, 1),
+      visibility 0s;
+  }
+  .dw.is-hidden,
+  .dw.is-docked,
+  .dw.is-max.is-hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    clip-path: polygon(
+      0 0,
+      calc((var(--gf) - 5%) * 0.104) 20%,
+      calc((var(--gf) - 5%) * 0.352) 40%,
+      calc((var(--gf) - 5%) * 0.648) 60%,
+      calc((var(--gf) - 5%) * 0.896) 80%,
+      calc(var(--gf) - 5%) 100%,
+      calc(var(--gf) + 5%) 100%,
+      calc(100% - (95% - var(--gf)) * 0.896) 80%,
+      calc(100% - (95% - var(--gf)) * 0.648) 60%,
+      calc(100% - (95% - var(--gf)) * 0.352) 40%,
+      calc(100% - (95% - var(--gf)) * 0.104) 20%,
+      100% 0);
+    transform: translate(var(--gx), var(--gy)) scale(var(--gsx), var(--gsy));
+    transition:
+      clip-path 300ms cubic-bezier(0.45, 0, 0.6, 0.6),
+      transform 440ms cubic-bezier(0.6, 0.05, 0.85, 0.4) 110ms,
+      opacity 110ms linear 440ms,
+      box-shadow 200ms ease,
+      filter 300ms ease,
+      visibility 0s 550ms;
+  }
+  .dw.is-docked { visibility: visible; transition: none; }
+  html.dw-dragging .dw { transition: none; }
+}
+
+/* ── Full screen: on a computer the desktop is the whole first screen ── */
+@media (min-width: 1024px) and (hover: hover) {
+  .hero-snap.has-desktop {
+    height: 100vh;
+    min-height: 620px;
+    max-width: none;
+    margin-top: calc(-1 * var(--topbar-h));
+    padding: 0;
+  }
+  .dt,
+  .theme-dark .dt {
+    height: 100vh;
+    min-height: 620px;
+    max-height: none;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  /* about-me.txt and the radar share their top and bottom edges, with one even gap between */
+  .dw-about,
+  .dw-radar { top: 6%; bottom: calc(48px + max(6%, 60px)); } /* room for the 'contact me' note */
+  .dw-about { left: 128px; width: calc((100% - 128px - 56px - 28px) * 0.58); }
+  .dw-radar { right: 56px; width: calc((100% - 128px - 56px - 28px) * 0.42); }
+  .dw-about .hero-left { justify-content: center; gap: clamp(14px, 2.2vh, 22px); padding: 4vh clamp(36px, 3.4vw, 64px); }
+  .dw-about .hero-headline { font-size: clamp(34px, min(3.5vw, 6.6vh), 70px); }
+  .dw-about .hero-name { font-size: clamp(24px, min(2.1vw, 3.9vh), 40px); }
+  .dw-about .hero-desc { font-size: clamp(15px, min(1.1vw, 2.1vh), 18px); max-width: 640px; }
+  .dw-radar .hero-right { padding: 1.5vh 22px 2vh; }
+  .dw-radar .skill-radar-wrap { max-width: min(100%, calc(100vh - 48px - 6vh - max(6vh, 60px) - 190px)); }
+}
+@media (min-width: 1024px) and (hover: hover) and (max-height: 820px) {
+  .dw-about,
+  .dw-radar { top: 4%; bottom: calc(48px + 60px); }
+  .dw-radar .skill-radar-wrap { max-width: min(100%, calc(100vh - 48px - 4vh - 60px - 170px)); }
+}
+
+/* The contact icons move from the side of the page onto the taskbar */
+.social-links { transition: opacity 260ms ease, transform 260ms ease, visibility 0s; }
+html.dt-onscreen .social-links {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate(-14px, -50%);
+  transition: opacity 200ms ease, transform 200ms ease, visibility 0s 200ms;
+}
+
+.dt-contacts {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-right: 6px;
+  padding-right: 8px;
+  border-right: 1px solid var(--w-line);
+}
+.dt-contact { text-decoration: none; }
+.dt-ct-tile {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  color: #fff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+}
+.dt-ct-tile svg { width: 14px; height: 14px; }
+.is-github .dt-ct-tile, .dt-ct-tile.is-github { background: linear-gradient(160deg, #3A3F47, #15181C); }
+.is-linkedin .dt-ct-tile, .dt-ct-tile.is-linkedin { background: linear-gradient(160deg, #1A7AD4, #0A5BAA); }
+.is-phone .dt-ct-tile, .dt-ct-tile.is-phone { background: linear-gradient(160deg, #3CC26A, #1E8E46); }
+.is-email .dt-ct-tile, .dt-ct-tile.is-email { background: linear-gradient(160deg, #3B9AE8, #0F6CBD); }
+
+/* Windows-style notification when a contact is copied */
+.dt-toast {
+  position: absolute;
+  right: 12px;
+  bottom: 60px;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: min(360px, calc(100% - 24px));
+  padding: 14px 12px 14px 16px;
+  border: 1px solid var(--w-line);
+  border-radius: 8px;
+  background: var(--menu-bg);
+  backdrop-filter: blur(24px) saturate(150%);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.28);
+  color: var(--w-text);
+  animation: dt-toast-in 320ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.dt-toast .dt-ct-tile { width: 32px; height: 32px; border-radius: 8px; flex: none; }
+.dt-toast .dt-ct-tile svg { width: 17px; height: 17px; }
+.dt-toast-text { display: flex; flex: 1; flex-direction: column; gap: 2px; min-width: 0; font-size: 13px; }
+.dt-toast-text span { overflow: hidden; color: var(--w-muted); font-size: 12.5px; text-overflow: ellipsis; white-space: nowrap; }
+.dt-toast button { display: grid; place-items: center; align-self: flex-start; width: 26px; height: 26px; border: 0; border-radius: 4px; background: none; color: var(--w-muted); cursor: default; }
+.dt-toast button:hover { background: var(--w-hover); }
+.dt-toast button svg { width: 10px; height: 10px; fill: none; stroke: currentColor; stroke-width: 1.2; }
+@keyframes dt-toast-in { from { opacity: 0; transform: translateX(40px); } }
+
+@media not all and (min-width: 1024px) and (hover: hover) {
+  .dt-contacts { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dt-toast { animation: none; }
+}
+
+/* The site menu's job is done by the desktop (folders, taskbar, tray), so it
+   steps aside while the desktop is on screen and comes back below it */
+html.dt-onscreen .topbar {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transform: translateX(-50%) translateY(-140%) !important;
+}
+.dt-themebtn { width: 36px; color: var(--w-text); }
+.dt-themebtn .dt-glyph { width: 17px; height: 17px; }
+.theme-dark .is-github .dt-ct-tile { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28); }
+
+/* Contact icons in the middle of the taskbar, with a hand-drawn note */
+.dt-tb-center .dt-contacts {
+  position: relative;
+  margin: 0 0 0 6px;
+  padding: 0;
+  border: 0;
+}
+.dt-callout {
+  position: absolute;
+  right: calc(100% - 26px);
+  bottom: calc(100% + 2px);
+  display: flex;
+  align-items: flex-start;
+  pointer-events: none;
+  color: #FFFFFF;
+  filter: drop-shadow(0 1px 2px rgba(10, 30, 70, 0.45));
+}
+.dt-callout > span {
+  margin: 4px -6px 0 0;
+  font-family: "Caveat", "Segoe Print", "Bradley Hand", cursive;
+  font-size: 27px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  transform: rotate(-5deg);
+}
+.dt-callout svg { width: 92px; height: 50px; stroke: currentColor; stroke-width: 1.8; }
+/* written out by hand (see .hw below), then the arrow draws itself */
+.dt-callout > svg path:first-child { stroke-dasharray: 140; animation: dt-draw 800ms ease-out var(--arrow-at, 1300ms) backwards; }
+.dt-callout > svg path:last-child { animation: hw-show 160ms ease-out calc(var(--arrow-at, 1300ms) + 700ms) backwards; }
+@keyframes dt-callout-in { from { opacity: 0; transform: translateY(6px); } }
+@keyframes dt-draw { from { stroke-dashoffset: 140; } }
+
+@media not all and (min-width: 1024px) and (hover: hover) {
+  .dt-tb-center .dt-contacts { display: flex; }
+  .dt-callout { display: none; }
+}
+
+/* ── One pinned desktop: scrolling opens This PC, then attack-coverage.exe, on top ── */
+.dt-app-pc { background: linear-gradient(160deg, #6F7C91, #3F4A5C); }
+.dw-x .dw-body { overflow: auto; }
+.dw-x .attack-win { margin: 0; width: 100%; }
+@media (min-width: 1024px) and (hover: hover) {
+  .dt-stage {
+    height: calc((var(--dt-steps, 0) + 1.5) * 100vh);
+    margin-top: calc(-1 * var(--topbar-h));
+  }
+  .dt-stage > .hero-snap.has-desktop { position: sticky; top: 0; margin-top: 0; }
+  /* apps opened by scrolling sit in the middle of the desktop, above the taskbar */
+  .dw-pc,
+  .dw-attack {
+    top: calc(50% - 24px);
+    left: 50%;
+    translate: -50% -50%;
+    max-height: calc(100% - 48px - 40px);
+  }
+  .dw-pc {
+    width: min(80%, 1280px);
+    top: calc(50% + 10px); /* a little low, leaving room above for its note */
+    max-height: calc(100% - 140px);
+  }
+  .dw-attack { width: min(70%, 1120px); }
+  .dw.dw-x.is-max { translate: none; max-height: none; }
+  .dw-pc .pc-drives { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+
+  /* focus: windows behind the front one blur and dim a little */
+  .dw.is-behind {
+    filter: blur(3px) brightness(0.94) saturate(0.9);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08), 0 12px 30px rgba(0, 0, 0, 0.12);
+  }
+  .dw.is-behind > * { pointer-events: none; }
+  .dw.is-behind:hover { filter: blur(1.5px) brightness(0.97) saturate(0.95); }
+
+  /* opening and closing: the same Mac-style genie as the other windows, out of the taskbar */
+}
+@media (min-width: 1024px) and (hover: hover) and (max-height: 820px) {
+  .dw-attack { max-height: calc(100% - 48px - 20px); }
+  .dw-pc { top: calc(50% - 6px); max-height: calc(100% - 170px); } /* clear of 'contact me' below, room for its note above */
+  .dw-pc .pc-content { padding-top: 8px; padding-bottom: 12px; }
+  .dw-pc .pc-drive { padding-top: 7px; padding-bottom: 7px; }
+}
+
+/* Handwritten note above This PC, in the same hand as "contact me".
+   Blue with a soft white halo, so it reads over the blurred windows and the wallpaper alike. */
+.dt-note {
+  position: absolute;
+  z-index: 40;
+  display: flex;
+  align-items: flex-end;
+  color: #0A4C9C;
+  pointer-events: none;
+  transform: translate(var(--dx), calc(var(--dy) - 100% + 7px));
+  filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 4px rgba(255, 255, 255, 0.95)) drop-shadow(0 0 12px rgba(255, 255, 255, 0.7));
+}
+.theme-dark .dt-note {
+  color: #A8DEFF;
+  filter: drop-shadow(0 0 1px #000) drop-shadow(0 0 4px rgba(0, 8, 24, 0.95)) drop-shadow(0 0 12px rgba(0, 8, 24, 0.7));
+}
+.dt-note > span {
+  margin: 0 2px 30px 0;
+  font-family: "Caveat", "Segoe Print", "Bradley Hand", cursive;
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  transform: rotate(-3deg);
+}
+.dt-note > svg { flex: none; width: 58px; height: 48px; stroke: currentColor; stroke-width: 2.2; }
+/* written super fast (owner's choice): the whole note and arrow are done in under a second */
+.dt-note > svg path:first-child { stroke-dasharray: 90; animation: dt-note-draw 240ms ease-out var(--arrow-at, 800ms) backwards; }
+.dt-note > svg path:last-child { animation: hw-show 100ms ease-out calc(var(--arrow-at, 800ms) + 200ms) backwards; }
+@keyframes dt-note-in { from { opacity: 0; translate: 0 8px; } }
+@keyframes dt-note-draw { from { stroke-dashoffset: 90; } }
+
+/* ── Handwriting ──
+   Letters are uncovered left to right one after another, like pen strokes, so the words
+   appear as if being written. Plays for everyone (owner's choice). */
+.hw { position: relative; display: inline-block; }
+.hw-ch { position: relative; display: inline-block; white-space: pre; }
+.hw-ink {
+  display: inline-block;
+  white-space: pre;
+  clip-path: inset(-40% 100% -40% -15%);
+  animation: hw-stroke calc(var(--step) * 1.6) cubic-bezier(0.35, 0.6, 0.4, 1) var(--d) forwards;
+}
+@keyframes hw-stroke {
+  from { clip-path: inset(-40% 100% -40% -15%); }
+  to { clip-path: inset(-40% -15% -40% -15%); }
+}
+@keyframes hw-show { from { opacity: 0; } }
+
+/* about-me.txt and skills-radar.exe wear Windows blue to match the desktop */
+.dw-about, .dw-radar, .dw-attack {
+  --accent: #005FB8;
+  --accent-secondary: #0F6CBD;
+  --accent-muted: rgba(0, 95, 184, 0.10);
+  --accent-light: #EAF3FC;
+  --border: rgba(20, 40, 70, 0.12);
+  --accent-border: rgba(0, 95, 184, 0.22);
+  --gold: #0F6CBD;
+  --gold-soft: rgba(15, 108, 189, 0.28);
+  --radar-rgb: 0 95 184;
+  --radar-strong: #003E92;
+  --radar-dot: #0F6CBD;
+  --radar-label-rgb: 38 52 74;
+}
+.theme-dark .dw-about, .theme-dark .dw-radar, .theme-dark .dw-attack {
+  --accent: #60CDFF;
+  --accent-secondary: #4CC2FF;
+  --accent-muted: rgba(96, 205, 255, 0.12);
+  --accent-light: rgba(96, 205, 255, 0.10);
+  --border: rgba(255, 255, 255, 0.10);
+  --accent-border: rgba(96, 205, 255, 0.26);
+  --gold: #60CDFF;
+  --gold-soft: rgba(96, 205, 255, 0.26);
+  --radar-rgb: 96 205 255;
+  --radar-strong: #99EBFF;
+  --radar-dot: #4CC2FF;
+  --radar-label-rgb: 222 232 244;
+  /* neutral greys instead of the leather theme's rosy ones */
+  --text: #F2F4F7;
+  --ink: #F2F4F7;
+  --muted: rgba(226, 232, 240, 0.74);
+  --subtle: rgba(226, 232, 240, 0.52);
+}
+.dw-about .cta-primary {
+  background: #005FB8;
+  color: #fff;
+  box-shadow: 0 10px 24px rgba(0, 95, 184, 0.28);
+}
+.dw-about .cta-primary:hover {
+  background: #1A6FC4;
+  box-shadow: 0 14px 30px rgba(0, 95, 184, 0.34);
+}
+.theme-dark .dw-about .cta-primary { background: #60CDFF; color: #0B1A2B; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35); }
+.theme-dark .dw-about .cta-primary:hover { background: #8AD9FF; }
+
+/* ── Write-up folders open as a window on the desktop (computer only) ── */
+.dt.is-page {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  height: 100vh;
+  border-radius: 0;
+}
+.app.on-desktop .workspace { min-height: 100vh; padding: 0; }
+.app.on-desktop .social-links,
+.app.on-desk-entry .social-links { opacity: 0; visibility: hidden; pointer-events: none; transition: none; }
+.app.on-desktop .topbar,
+.app.on-desk-entry .topbar { opacity: 0 !important; pointer-events: none !important; transform: translateX(-50%) translateY(-140%) !important; }
+html:has(.app.on-desktop) { overflow: hidden; }
+.dt-page {
+  position: absolute;
+  inset: 3% 56px calc(48px + 18px) 128px;
+  z-index: 3;
+}
+.dt-page .xp-page { max-width: none; height: 100%; margin: 0; padding: 0; }
+.dt-page .xp { height: 100%; border-radius: 8px; }
+.dt-page:has(.xp.is-wide) { inset: 0 0 48px 0; }
+.dt-page .xp.is-wide { border-radius: 0; border: 0; }
+
+/* Windows colours inside the explorer, matching the other desktop windows */
+.dt-page .xp {
+  --xp-chrome: #F3F3F3;
+  --xp-pane: #FAFAFA;
+  --xp-field: #F5F5F5;
+  --xp-line: rgba(0, 0, 0, 0.09);
+  --xp-hover: rgba(0, 0, 0, 0.04);
+  --xp-sel: rgba(0, 95, 184, 0.10);
+  --xp-sel-line: rgba(0, 95, 184, 0.35);
+  --accent: #005FB8;
+  --accent-secondary: #0F6CBD;
+  --accent-muted: rgba(0, 95, 184, 0.10);
+  --accent-light: #EAF3FC;
+  --accent-border: rgba(0, 95, 184, 0.22);
+  --border: rgba(20, 40, 70, 0.12);
+  box-shadow: 0 24px 60px rgba(0, 20, 60, 0.30), 0 2px 8px rgba(0, 20, 60, 0.12);
+}
+.theme-dark .dt-page .xp {
+  --xp-bg: #202020;
+  --xp-chrome: #1B1B1B;
+  --xp-pane: #242424;
+  --xp-field: #2C2C2C;
+  --xp-line: rgba(255, 255, 255, 0.08);
+  --xp-hover: rgba(255, 255, 255, 0.05);
+  --xp-sel: rgba(96, 205, 255, 0.16);
+  --xp-sel-line: rgba(96, 205, 255, 0.45);
+  --accent: #60CDFF;
+  --accent-secondary: #4CC2FF;
+  --accent-muted: rgba(96, 205, 255, 0.12);
+  --accent-light: rgba(96, 205, 255, 0.10);
+  --accent-border: rgba(96, 205, 255, 0.26);
+  --border: rgba(255, 255, 255, 0.10);
+  --text: #F2F4F7;
+  --muted: rgba(226, 232, 240, 0.74);
+  --subtle: rgba(226, 232, 240, 0.52);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5), 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* The explorer window uses the same Mac-style genie as the home windows, out of the Write-ups folder */
+.dt-page .xp { animation: none; }
+.dt-page {
+  clip-path: polygon(
+    -80px -80px, -80px 20%, -80px 40%, -80px 60%, -80px 80%, -80px calc(100% + 100px),
+    calc(100% + 80px) calc(100% + 100px), calc(100% + 80px) 80%, calc(100% + 80px) 60%,
+    calc(100% + 80px) 40%, calc(100% + 80px) 20%, calc(100% + 80px) -80px);
+  transition:
+    transform 600ms cubic-bezier(0.2, 0.85, 0.25, 1),
+    clip-path 480ms cubic-bezier(0.3, 0.6, 0.25, 1) 170ms,
+    opacity 90ms linear,
+    visibility 0s;
+}
+.dt-page.is-docked,
+.dt-page.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  clip-path: polygon(
+    0 0,
+    calc((var(--gf) - 5%) * 0.104) 20%,
+    calc((var(--gf) - 5%) * 0.352) 40%,
+    calc((var(--gf) - 5%) * 0.648) 60%,
+    calc((var(--gf) - 5%) * 0.896) 80%,
+    calc(var(--gf) - 5%) 100%,
+    calc(var(--gf) + 5%) 100%,
+    calc(100% - (95% - var(--gf)) * 0.896) 80%,
+    calc(100% - (95% - var(--gf)) * 0.648) 60%,
+    calc(100% - (95% - var(--gf)) * 0.352) 40%,
+    calc(100% - (95% - var(--gf)) * 0.104) 20%,
+    100% 0);
+  transform: translate(var(--gx), var(--gy)) scale(var(--gsx), var(--gsy));
+  transition:
+    clip-path 300ms cubic-bezier(0.45, 0, 0.6, 0.6),
+    transform 440ms cubic-bezier(0.6, 0.05, 0.85, 0.4) 110ms,
+    opacity 110ms linear 440ms,
+    visibility 0s 550ms;
+}
+.dt-page.is-docked { visibility: visible; transition: none; }
+/* while it waits in its icon, it sits out the page cross-fade (no stray snapshot of it) */
+.dt-page.is-docked .xp, .dt-page.is-hidden .xp { view-transition-name: none; }
+
+/* ── Write-up notebooks lie on the desktop (computer only) ──
+   Wallpaper and folder icons stay put behind, the taskbar in front, and the notebook scrolls between them */
+.dt.is-backdrop {
+  position: static;
+  height: 0;
+  min-height: 0;
+  max-height: none;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  isolation: auto;
+  animation: none;
+}
+.dt.is-backdrop .dt-wall { position: fixed; inset: 0; z-index: 0; width: 100vw; height: 100vh; }
+.dt.is-backdrop .dt-icons { position: fixed; z-index: 2; }
+.dt.is-backdrop .dt-taskbar { position: fixed; z-index: 70; }
+.dt.is-backdrop .dt-start,
+.dt.is-backdrop .dt-toast { position: fixed; z-index: 71; }
+
+.app.on-desk-entry .entry-container {
+  max-width: calc(1280px + 140px + 56px);
+  padding-left: 140px;
+  padding-right: 56px;
+  padding-bottom: calc(48px + 80px);
+}
+.app.on-desk-entry .back-btn {
+  color: #FFFFFF !important;
+  opacity: 0.92;
+  text-shadow: 0 1px 3px rgba(0, 30, 80, 0.45);
+}
+
+/* Windows-blue ink accents on the paper: ribbon, bullets, tags, links */
+.app.on-desk-entry .report-card {
+  --accent: #0F5AA8;
+  --accent-secondary: #2B74C2;
+  --accent-muted: rgba(15, 90, 168, 0.08);
+  --accent-border: rgba(15, 90, 168, 0.24);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.5) inset,
+    0 2px 3px rgba(0, 20, 60, 0.22),
+    0 30px 70px rgba(0, 25, 70, 0.45);
+}
+.app.on-desk-entry .report-card::before { box-shadow: 3px 4px 0 -1px #D9CAAB, 6px 8px 0 -2px #CDBC9A, 0 24px 50px rgba(0, 25, 70, 0.4); }
+.app.on-desk-entry .report-card::after { background: linear-gradient(90deg, #00468F 0%, #1A73C9 45%, #00468F 100%); }
+.app.on-desk-entry .report-card .mini-label:not(.tool-chip) {
+  color: #0F5AA8 !important;
+  border-color: rgba(15, 90, 168, 0.28) !important;
+  background: rgba(15, 90, 168, 0.07) !important;
+}
+.app.on-desk-entry .progress-bar { background: linear-gradient(90deg, #4CC2FF, #0F6CBD) !important; }
+
+/* ── Frosted-glass notebook (Windows 11 acrylic): the wallpaper blurs through the page ── */
+.app.on-desk-entry .report-card {
+  --text: #1A1F27;
+  --muted: #3B4452;
+  --subtle: #5A6574;
+  --ink: #10151C;
+  --border: rgba(20, 40, 70, 0.14);
+  --border-soft: rgba(20, 40, 70, 0.10);
+  --hairline: rgba(20, 40, 70, 0.14);
+  --surface-soft: rgba(255, 255, 255, 0.45);
+  --gold: #0F6CBD;
+  --gold-soft: rgba(15, 108, 189, 0.3);
+  background-color: rgba(255, 255, 255, 0.74);
+  background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0) 900px);
+  background-size: auto;
+  background-repeat: no-repeat;
+  -webkit-backdrop-filter: blur(30px) saturate(1.6);
+  backdrop-filter: blur(30px) saturate(1.6);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 10px;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.8) inset,
+    0 2px 6px rgba(0, 20, 60, 0.10),
+    0 30px 70px rgba(0, 25, 70, 0.30);
+}
+.app.theme-dark.on-desk-entry .report-card {
+  background-color: rgba(246, 248, 252, 0.84);
+  border-color: rgba(255, 255, 255, 0.35);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.6) inset, 0 30px 70px rgba(0, 0, 0, 0.5);
+}
+/* a second sheet of glass peeking out underneath, instead of paper pages */
+.app.on-desk-entry .report-card::before {
+  inset: 8px -6px -8px 6px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow: 0 24px 50px rgba(0, 25, 70, 0.22);
+}
+.app.on-desk-entry .markdown-entry strong { color: #10151C; }
+.app.on-desk-entry .report-card .mini-label.tool-chip {
+  color: #2F3845 !important;
+  background: rgba(255, 255, 255, 0.55) !important;
+  border-color: rgba(20, 40, 70, 0.18) !important;
+}
+.app.on-desk-entry .markdown-entry .md-figure {
+  background: rgba(255, 255, 255, 0.92);
+  border-color: rgba(20, 40, 70, 0.12);
+}
+.app.on-desk-entry .data-table th { background: rgba(15, 90, 168, 0.07); }
+.app.on-desk-entry .data-table td { border-bottom-color: rgba(20, 40, 70, 0.16); }
+.app.on-desk-entry .data-table td:first-child { color: #10151C; }
+.app.on-desk-entry .data-table tbody tr:hover td { background: rgba(15, 90, 168, 0.05); }
+.app.on-desk-entry .markdown-entry :not(pre) > code {
+  background: rgba(15, 90, 168, 0.08);
+  border-color: rgba(15, 90, 168, 0.18);
+  color: #0E3F78;
+}
+.app.on-desk-entry .markdown-entry blockquote { border-left-color: rgba(15, 108, 189, 0.55); }
+
+/* Ruled notebook lines on the glass: faint blue rules spaced to the body text, and a margin line */
+.app.on-desk-entry .report-card {
+  background-image:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0) 900px),
+    linear-gradient(90deg, transparent 47px, rgba(214, 70, 90, 0.38) 47px, rgba(214, 70, 90, 0.38) 48px, transparent 48px),
+    linear-gradient(to bottom, transparent calc(2.05rem - 1px), rgba(15, 90, 168, 0.16) calc(2.05rem - 1px), rgba(15, 90, 168, 0.16) 2.05rem);
+  background-size: auto, auto, 100% 2.05rem;
+  background-repeat: no-repeat, no-repeat, repeat;
+  background-position: 0 0, 0 0, 0 14px;
+}

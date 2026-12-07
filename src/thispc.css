@@ -1,0 +1,196 @@
+/* ════════════════════════════════════════════════════════════
+   Areas of practice as drives in a "This PC" window (ThisPC.jsx)
+   ════════════════════════════════════════════════════════════ */
+
+.pc-win { margin-top: 20px; }
+
+.pc {
+  --pc-line: rgba(0, 0, 0, 0.08);
+  --pc-field: #FBFBFB;
+  --pc-hover: rgba(0, 0, 0, 0.04);
+  --pc-accent: #005FB8;
+  --pc-muted: #5C5C5C;
+  color: var(--text);
+  font-size: 13px;
+}
+.theme-dark .pc {
+  --pc-line: rgba(255, 255, 255, 0.08);
+  --pc-field: #2B2B2B;
+  --pc-accent: #60CDFF;
+  --pc-hover: rgba(255, 255, 255, 0.06);
+  --pc-muted: #B5B5B5;
+}
+
+/* Address row */
+.pc-navbar { display: flex; align-items: center; gap: 4px; padding: 8px 10px; border-bottom: 1px solid var(--pc-line); }
+.pc-nb { display: grid; place-items: center; width: 32px; height: 32px; color: var(--pc-muted); opacity: 0.45; }
+.pc-nb svg { width: 16px; height: 16px; }
+.pc-address {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  height: 32px;
+  margin-left: 6px;
+  padding: 0 10px;
+  overflow: hidden;
+  border: 1px solid var(--pc-line);
+  border-radius: 6px;
+  background: var(--pc-field);
+  white-space: nowrap;
+}
+.pc-address > svg:first-child { width: 16px; height: 16px; flex: none; color: var(--pc-muted); }
+.pc-address b { font-weight: 600; }
+.pc-chev { width: 12px; height: 12px; flex: none; color: var(--pc-muted); }
+.pc-search { position: relative; flex: none; width: 240px; margin-left: 6px; }
+.pc-search input {
+  width: 100%;
+  height: 32px;
+  padding: 0 32px 0 12px;
+  border: 1px solid var(--pc-line);
+  border-radius: 6px;
+  background: var(--pc-field);
+  color: inherit;
+  font: inherit;
+  font-size: 12.5px;
+  outline: 0;
+}
+.pc-search input:focus { border-color: var(--pc-accent); box-shadow: inset 0 -2px 0 var(--pc-accent); }
+.pc-search input::-webkit-search-cancel-button { display: none; }
+.pc-search svg { position: absolute; top: 50%; right: 10px; width: 15px; height: 15px; fill: none; stroke: var(--pc-muted); stroke-width: 1.7; stroke-linecap: round; transform: translateY(-50%); pointer-events: none; }
+.pc-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Drives */
+.pc-content { padding: 14px 18px 22px; }
+.pc-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 12px;
+  padding: 4px 6px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--text);
+  cursor: default;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+}
+.pc-group span { color: var(--pc-muted); font-weight: 400; }
+.pc-group:hover { background: var(--pc-hover); }
+.pc-group .pc-chev { transform: rotate(90deg); transition: transform 200ms var(--ease-soft, ease); }
+.pc-group[aria-expanded="false"] .pc-chev { transform: none; }
+.pc-group:focus-visible { outline: 2px solid var(--pc-accent); outline-offset: 1px; }
+
+.pc-drives { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 6px; }
+.pc-drive {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 12px 14px 14px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  color: inherit;
+  text-decoration: none;
+  transition: background 140ms ease, border-color 140ms ease;
+  opacity: 0;
+}
+.pc.is-in .pc-drive { opacity: 1; animation: pc-in 420ms var(--ease-soft, ease-out) backwards; }
+@keyframes pc-in { from { opacity: 0; transform: translateY(8px); } }
+html[data-vt] .pc-drive { animation: none; }
+.pc-drive:hover { background: var(--pc-hover); border-color: color-mix(in srgb, var(--pc-accent) 22%, transparent); }
+.pc-drive:focus-visible { outline: 2px solid var(--pc-accent); outline-offset: -2px; }
+
+.pc-drive-ico { position: relative; flex: none; width: 56px; height: 56px; margin-top: -2px; }
+.pc-drive-svg { width: 56px; height: 56px; }
+.pc-emblem {
+  position: absolute;
+  top: 4px;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  background: linear-gradient(150deg, #2B88D8, #005FB8);
+  color: #fff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+  transform: translateX(-50%);
+}
+.pc-emblem svg { width: 15px; height: 15px; }
+.is-special .pc-emblem { background: linear-gradient(160deg, #E8AB4A, #C07A1C); }
+
+.pc-drive-main { display: flex; flex: 1; flex-direction: column; gap: 5px; min-width: 0; }
+.pc-drive-name { font-size: 13.5px; font-weight: 600; }
+.pc-bar {
+  position: relative;
+  display: block;
+  height: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.16);
+  border-radius: 2px;
+  background: #E6E6E6;
+}
+.theme-dark .pc-bar { border-color: rgba(255, 255, 255, 0.14); background: #3A3A3A; }
+.pc-bar i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(var(--fill) * 100%);
+  background: linear-gradient(180deg, #3A9BE8, #0F6CBD);
+  transform-origin: left;
+  transform: scaleX(0);
+}
+.pc.is-in .pc-bar i { transform: none; animation: pc-fill 900ms cubic-bezier(0.2, 0.8, 0.2, 1) 250ms backwards; }
+.is-special .pc-bar i { background: linear-gradient(180deg, #ECB257, #C07A1C); }
+@keyframes pc-fill { from { transform: scaleX(0); } }
+.pc-drive-info { color: var(--pc-muted); font-size: 12px; }
+.pc-drive-desc {
+  display: -webkit-box;
+  margin-top: 2px;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.5;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.pc-empty { margin: 16px 6px; color: var(--pc-muted); }
+
+.pc-status {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 28px;
+  padding: 0 14px;
+  border-top: 1px solid var(--pc-line);
+  color: var(--pc-muted);
+  font-size: 11.5px;
+}
+.pc-status-hint { margin-left: auto; }
+
+@media (max-width: 760px) {
+  .pc-nb, .pc-address { display: none; }
+  .pc-search { width: 100%; margin-left: 0; }
+  .pc-content { padding: 12px 10px 16px; }
+  .pc-drives { grid-template-columns: minmax(0, 1fr); }
+  .pc-status-hint { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pc-drive, .pc-bar i { animation: none !important; opacity: 1; transform: none; }
+}
+
+html.pc-onscreen .topbar {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transform: translateX(-50%) translateY(-140%) !important;
+}
+html.pc-onscreen .social-links {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate(-14px, -50%);
+  transition: opacity 200ms ease, transform 200ms ease, visibility 0s 200ms;
+}

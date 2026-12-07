@@ -1,0 +1,192 @@
+/* ════════════════════════════════════════════════════════════
+   Home page as a desktop: glass windows (WinFrame.jsx), snapped
+   hero windows and frosted cards. The tool map is not touched.
+   ════════════════════════════════════════════════════════════ */
+
+/* ── Soft colour behind the Areas of Practice cards ── */
+
+.home .focus-snap { position: relative; isolation: isolate; }
+.home .focus-snap::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(30% 24% at 12% 14%, rgba(196, 98, 122, 0.14), transparent 70%),
+    radial-gradient(28% 22% at 90% 34%, rgba(226, 176, 92, 0.14), transparent 70%),
+    radial-gradient(34% 22% at 30% 70%, rgba(124, 29, 63, 0.10), transparent 70%);
+  -webkit-mask-image:
+    linear-gradient(to right, transparent, #000 18%, #000 82%, transparent),
+    linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent, #000 18%, #000 82%, transparent),
+    linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);
+  mask-composite: intersect;
+}
+
+/* ── Window ── */
+
+.win {
+  --win-glass: var(--surface);
+  --win-bar: #F3F3F3;
+  --win-accent: #005FB8;
+  --win-edge: rgba(0, 0, 0, 0.09);
+  --win-line: rgba(0, 0, 0, 0.07);
+  --win-hover: rgba(0, 0, 0, 0.055);
+
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--win-edge);
+  border-radius: 8px;
+  background: var(--win-glass);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08), 0 24px 60px rgba(10, 35, 75, 0.14);
+  font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+.theme-dark .win {
+  --win-glass: #202020;
+  --win-bar: #2B2B2B;
+  --win-accent: #60CDFF;
+  --win-edge: rgba(255, 255, 255, 0.08);
+  --win-line: rgba(255, 255, 255, 0.07);
+  --win-hover: rgba(255, 255, 255, 0.07);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+}
+
+.win-titlebar {
+  display: flex;
+  align-items: center;
+  height: 34px;
+  padding-left: 12px;
+  border-bottom: 1px solid var(--win-line);
+  background: var(--win-bar);
+  flex: none;
+  user-select: none;
+}
+.win.is-min .win-titlebar { border-bottom-color: transparent; }
+.win-title {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 400;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.win-ctl { display: flex; align-self: stretch; margin-left: auto; }
+.win-ctl button {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  border: 0;
+  background: none;
+  color: var(--text);
+  cursor: default;
+  transition: background 160ms ease, color 160ms ease;
+}
+.win-ctl svg { width: 10px; height: 10px; fill: none; stroke: currentColor; stroke-width: 1; }
+.win-ctl button:hover:not(:disabled) { background: var(--win-hover); color: var(--text); }
+.win-ctl button:disabled { opacity: 0.35; cursor: default; }
+.win-ctl .win-close:hover { background: #C42B1C !important; color: #fff !important; }
+.win-ctl button:focus-visible { outline: 2px solid var(--win-accent, #005FB8); outline-offset: -2px; }
+
+.win-icon {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  flex: none;
+  border-radius: 5px;
+  color: #fff;
+}
+.win-icon svg { width: 12px; height: 12px; }
+.win-icon-notepad { background: linear-gradient(160deg, #5B8DEF, #3E6CD0); }
+.win-icon-radar { background: linear-gradient(150deg, #2B88D8, #005FB8); }
+.win-icon-pc { background: linear-gradient(160deg, #6F7C91, #3F4A5C); }
+.win-icon-matrix { background: linear-gradient(160deg, #E2A443, #C07A1C); }
+
+/* Minimise rolls the window up to its title bar */
+.win-body {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition: grid-template-rows 420ms var(--ease-soft, ease);
+}
+.win.is-min .win-body { grid-template-rows: 0fr; }
+.win-body-inner { min-height: 0; overflow: hidden; }
+
+/* A closed window leaves a small bar to bring it back */
+.win-closed button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px dashed var(--accent-border);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--surface) 40%, transparent);
+  color: var(--muted);
+  cursor: pointer;
+  font: inherit;
+  font-size: 12.5px;
+  text-align: left;
+  transition: background 200ms ease, border-color 200ms ease;
+}
+.win-closed button:hover { border-color: var(--accent); background: color-mix(in srgb, var(--surface) 70%, transparent); }
+.win-closed-name { font-weight: 600; color: var(--text); }
+.win-closed-hint { color: var(--subtle); }
+
+/* ── ATT&CK coverage in its own window ── */
+
+.attack-win { margin-top: 72px; }
+.attack-win > .win { margin-top: 20px; }
+.attack-win .attack-section { margin-top: 0; }
+.attack-win .attack-section > .section-label { display: none; }
+.attack-win .attack-card,
+.attack-win .attack-card.is-in:hover,
+.attack-win .attack-card.is-in:focus-visible {
+  margin-top: 0;
+  border: 0;
+  border-radius: 0;
+  background: radial-gradient(ellipse 60% 80% at 100% 0%, var(--accent-muted), transparent 70%);
+  box-shadow: none;
+}
+.attack-win .attack-card.is-in:hover { transform: none; }
+.attack-win .attack-card.is-in:hover .attack-open { text-decoration: underline; }
+
+/* ── Frosted cards ── */
+
+.home .focus-card:not(.focus-card-attack) {
+  border-color: rgba(255, 255, 255, 0.75);
+  background: color-mix(in srgb, var(--surface) 60%, transparent);
+  -webkit-backdrop-filter: blur(20px) saturate(1.4);
+  backdrop-filter: blur(20px) saturate(1.4);
+}
+.home .focus-card:not(.focus-card-attack):hover {
+  border-color: var(--accent-border);
+  background: color-mix(in srgb, var(--surface) 82%, transparent);
+}
+.theme-dark .home .focus-card:not(.focus-card-attack) {
+  border-color: rgba(255, 255, 255, 0.08);
+  background: color-mix(in srgb, var(--surface) 55%, transparent);
+}
+.theme-dark .home .focus-card:not(.focus-card-attack):hover {
+  border-color: var(--accent-border);
+  background: color-mix(in srgb, var(--surface) 78%, transparent);
+}
+
+/* ── Smaller screens ── */
+
+@media (max-width: 640px) {
+  .win-ctl button { width: 38px; }
+  .attack-win { margin-top: 56px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .win-body { transition: none; }
+}

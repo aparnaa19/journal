@@ -1,4 +1,4 @@
-# Wazuh Siem Home Lab
+# Wazuh SIEM Home Lab
 
 display_title: Wazuh SIEM Home Lab
 skills: 

@@ -1,1 +1,29 @@
-/* /index.html 200
+# Old addresses from before the December 2026 restructure (keep in step with MOVED_PATHS in src/main.jsx)
+/siem/password-guessing-detection-with-splunk                /identity-attacks/brute-force/password-guessing-detection-with-splunk  301
+/siem/password-spraying-detection-with-splunk                /identity-attacks/brute-force/password-spraying-detection-with-splunk  301
+/siem/credential-stuffing-with-splunk                        /identity-attacks/brute-force/credential-stuffing-detection-with-splunk  301
+/identity-account/windows-failed-login-investigation-report  /identity-attacks/brute-force/windows-failed-login-investigation  301
+/identity-account/impossible-travel-investigation-report     /identity-attacks/account-compromise/impossible-travel-investigation  301
+/endpoint/registry-run-key-persistence-investigation-report  /endpoint-investigations/persistence/registry-run-key-persistence-investigation  301
+/endpoint/winlogon-shell-hijack-investigation-report         /endpoint-investigations/persistence/winlogon-shell-hijack-investigation  301
+/endpoint/suspicious-powershell-investigation-report         /endpoint-investigations/execution/suspicious-powershell-investigation  301
+/network-security/port-scan-detection-report                 /network-traffic-analysis/port-scan-detection  301
+/homelab/pihole-lab                                          /network-traffic-analysis/pihole-dns-monitoring  301
+/threat-intelligence/phishing-lab                            /phishing-incident-response/attack-simulation/phishing-simulation-and-response  301
+/threat-intelligence/log4shell                               /vulnerability-management/log4shell-cve-analysis  301
+/sigma-rules/passwordguessing                                /detection-engineering/sigma-rules/passwordguessing  301
+/siem/siem-lab                                               /detection-engineering/splunk-alerts/splunk-multi-attack-detection-lab  301
+/homelab/splunk                                              /lab-setup/splunk-lab-setup  301
+/homelab/microsoft-sentinel-home-lab-setup                   /lab-setup/microsoft-sentinel-lab-setup  301
+/homelab/elastic-siem-home-lab                               /lab-setup/elastic-siem-lab-setup  301
+/homelab/wazuh-siem-home-lab                                 /lab-setup/wazuh-siem-lab-setup  301
+/siem                                                        /identity-attacks  301
+/identity-account                                            /identity-attacks  301
+/endpoint                                                    /endpoint-investigations  301
+/network-security                                            /network-traffic-analysis  301
+/homelab                                                     /lab-setup  301
+/threat-intelligence                                         /vulnerability-management  301
+/sigma-rules                                                 /detection-engineering/sigma-rules  301
+
+# Every other address is handled by the app
+/*  /index.html  200

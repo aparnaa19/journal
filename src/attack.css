@@ -1,0 +1,437 @@
+/* ── MITRE ATT&CK coverage tracker ───────────────────────── */
+
+/* Heat: how many write-ups map a technique (one hue, light to dark) */
+.app {
+  --heat-0: var(--surface-soft);
+  --heat-0-ink: #6E5A64;
+  --heat-1: #F4D9E2;
+  --heat-1-ink: #4A1027;
+  --heat-2: #AE4167;
+  --heat-2-ink: #FFFFFF;
+  --heat-3: #7C1D3F;
+  --heat-3-ink: #FFFFFF;
+}
+.app.theme-dark {
+  --heat-0-ink: #A3889A;
+  --heat-1: #43202F;
+  --heat-1-ink: #F0E8EC;
+  --heat-2: #8E3A58;
+  --heat-2-ink: #FFFFFF;
+  --heat-3: #E89AAE;
+  --heat-3-ink: #1E1116;
+}
+.heat-1 { --h: var(--heat-1); --hi: var(--heat-1-ink); }
+.heat-2 { --h: var(--heat-2); --hi: var(--heat-2-ink); }
+.heat-3 { --h: var(--heat-3); --hi: var(--heat-3-ink); }
+
+/* ── Homepage card ───────────────────────────── */
+
+.attack-section { margin-top: 72px; }
+.attack-section.is-loading { min-height: 380px; }
+
+.attack-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 40px;
+  align-items: center;
+  margin-top: 20px;
+  padding: 48px 52px;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 60% 80% at 100% 0%, var(--accent-muted), transparent 70%),
+    var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 16px 40px rgba(14, 8, 11, 0.06);
+  color: var(--text);
+  text-decoration: none;
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+  transition:
+    opacity 700ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 900ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 200ms ease,
+    box-shadow 300ms ease;
+}
+.attack-card.is-in { opacity: 1; transform: none; }
+.attack-card.is-in:hover,
+.attack-card.is-in:focus-visible {
+  border-color: var(--accent-border);
+  box-shadow: 0 24px 56px rgba(124, 29, 63, 0.12);
+  transform: translate3d(0, -4px, 0);
+}
+
+.attack-big { display: flex; align-items: center; gap: 18px; margin: 0; }
+.attack-num {
+  min-width: 2ch;
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-size: clamp(72px, 8vw, 112px);
+  font-variant-numeric: tabular-nums lining-nums;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 0.9;
+}
+.attack-unit {
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: clamp(20px, 2vw, 26px);
+  font-weight: 600;
+  line-height: 1.15;
+}
+.attack-sub { margin: 22px 0 0; max-width: 42ch; color: var(--muted); font-size: 15px; line-height: 1.6; }
+.attack-sub b { color: var(--text); font-weight: 600; }
+
+.attack-latest {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  margin: 20px 0 0;
+  color: var(--subtle);
+  font-size: 13px;
+}
+.attack-latest > span {
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+.attack-latest code,
+.attack-page code {
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-size: 0.92em;
+}
+.attack-latest code {
+  padding: 2px 8px;
+  border: 1px solid var(--accent-border);
+  border-radius: 999px;
+  background: var(--accent-light);
+  color: var(--accent);
+  font-weight: 600;
+}
+.attack-latest em { font-style: normal; font-weight: 600; }
+
+.attack-open {
+  display: inline-flex;
+  gap: 8px;
+  margin-top: 30px;
+  padding: 11px 20px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+}
+.theme-dark .attack-open { color: #1E1116; }
+.attack-open span { transition: transform 400ms cubic-bezier(0.16, 1, 0.3, 1); }
+.attack-card:hover .attack-open span { transform: translateX(4px); }
+
+/* Tactic rows: each ATT&CK tactic with the technique IDs mapped to it */
+.attack-card-viz { min-width: 0; }
+.attack-kicker {
+  margin: 0 0 14px;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+.tr-head,
+.tr-list li {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr) 22px;
+  gap: 12px;
+}
+.tr-head > span:last-child { text-align: right; }
+.tr-head {
+  margin: 0 0 6px;
+  padding: 0 0 6px;
+  border-bottom: 1px solid var(--border);
+  color: var(--subtle);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.tr-list { margin: 0; padding: 0; list-style: none; }
+.tr-list li {
+  align-items: center;
+  min-height: 25px;
+  padding: 2px 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 55%, transparent);
+  opacity: 0;
+  transform: translate3d(-8px, 0, 0);
+  transition:
+    opacity 450ms cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0ms),
+    transform 600ms cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0ms);
+}
+.tactic-rows.is-in .tr-list li { opacity: 1; transform: none; }
+.tr-name { color: var(--text); font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tr-ids { display: flex; flex-wrap: wrap; gap: 4px; min-width: 0; }
+.tr-ids code {
+  padding: 1px 7px;
+  border-radius: 4px;
+  background: var(--accent);
+  color: #fff;
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 18px;
+}
+.theme-dark .tr-ids code { color: #0B1A2B; }
+.tr-ids i { color: var(--subtle); font-size: 12px; font-style: normal; opacity: 0.7; }
+.tr-count { color: var(--text); font-size: 13px; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+.tr-list li.is-empty .tr-name { color: var(--subtle); font-weight: 500; }
+.attack-viz-note { margin: 10px 0 0; color: var(--subtle); font-size: 12px; }
+
+/* ── Smaller screens ─────────────────────────── */
+
+@media (max-width: 1024px) {
+  .attack-card { grid-template-columns: minmax(0, 1fr); gap: 32px; padding: 40px; }
+}
+
+@media (max-width: 640px) {
+  .attack-section { margin-top: 56px; }
+  .attack-card { padding: 30px 24px; }
+  .tr-head, .tr-list li { grid-template-columns: 112px minmax(0, 1fr) 18px; gap: 8px; }
+  .tr-name { font-size: 12px; white-space: normal; line-height: 1.25; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .attack-card, .tr-list li { transition: none; animation: none; opacity: 1; transform: none; }
+}
+
+/* ════════════════════════════════════════════════════════════
+   The ATT&CK page, laid out like the Enterprise matrix on attack.mitre.org:
+   a plain white technical page, one column per tactic, every technique a bordered cell,
+   sub-techniques behind the grey bar on the right of a cell. Covered techniques are
+   shaded blue, one hue from light to dark by how many write-ups cover them.
+   It sits inside a window like the Write-ups folder (see "ATT&CK tracker window" below).
+   ════════════════════════════════════════════════════════════ */
+
+.am-page {
+  --am-text: #39434C;
+  --am-strong: #1F2933;
+  --am-muted: #6B7785;
+  --am-line: #DDDDDD;
+  --am-cell: #FFFFFF;
+  --am-cell-hover: #EEF3F8;
+  --am-sub: #F7F8FA;
+  --am-handle: #DDDDDD;
+  --am-handle-hover: #B9C3CD;
+  --am-link: #2A6EBB;
+  --am-panel: #F5F6F8;
+  --heat-1: #D4E5F7;  --heat-1-ink: #0B3A6B;
+  --heat-2: #7DB0E8;  --heat-2-ink: #06264A;
+  --heat-3: #2A6EBB;  --heat-3-ink: #FFFFFF;
+  --text: var(--am-text);
+  --muted: var(--am-muted);
+  --subtle: var(--am-muted);
+  --accent: var(--am-link);
+  --surface: var(--am-cell);
+  --border: var(--am-line);
+  --border-soft: #ECECEC;
+
+  max-width: none;
+  margin: 0;
+  padding: 28px 32px 64px; /* the page area already leaves room for the top bar */
+  color: var(--am-text);
+  font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.theme-dark .am-page {
+  --am-text: #D4D9DF;
+  --am-strong: #F2F4F7;
+  --am-muted: #9AA5B1;
+  --am-line: #343A42;
+  --am-cell: #1D2025;
+  --am-cell-hover: #262B32;
+  --am-sub: #191C20;
+  --am-handle: #3A414A;
+  --am-handle-hover: #56606C;
+  --am-link: #79B4F5;
+  --am-panel: #1D2025;
+  --heat-1: #1C3A5C;  --heat-1-ink: #DCEBFC;
+  --heat-2: #2E6CB2;  --heat-2-ink: #FFFFFF;
+  --heat-3: #8CC0FF;  --heat-3-ink: #0A1B2E;
+  --border-soft: #2A2F36;
+}
+
+.am-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; padding: 10px 0; margin-bottom: 12px; border-top: 1px solid var(--am-line); border-bottom: 1px solid var(--am-line); font-size: 13px; }
+.am-group { display: flex; align-items: center; gap: 4px; }
+.am-group > span { margin-right: 4px; color: var(--am-muted); }
+.am-group button {
+  padding: 4px 10px;
+  border: 1px solid var(--am-line);
+  border-radius: 3px;
+  background: var(--am-cell);
+  color: var(--am-text);
+  font: inherit;
+  cursor: pointer;
+}
+.am-group button:hover { background: var(--am-cell-hover); }
+.am-group button[aria-pressed="true"] { border-color: var(--am-link); background: var(--am-link); color: #FFFFFF; }
+.theme-dark .am-group button[aria-pressed="true"] { color: #0A1B2E; }
+.am-legend { display: flex; align-items: center; gap: 6px; margin-left: auto; color: var(--am-muted); }
+.am-legend i { display: inline-block; width: 14px; height: 14px; margin-left: 6px; border: 1px solid var(--am-line); border-radius: 2px; background: var(--h); }
+
+/* the matrix */
+.am-matrix {
+  display: flex;
+  align-items: flex-start;
+  gap: 0;
+  overflow-x: auto;
+  padding-bottom: 8px;
+  font-size: 12px;
+  line-height: 1.3;
+}
+.am-matrix:focus-visible { outline: 2px solid var(--am-link); outline-offset: 2px; }
+.am-col { display: flex; flex-direction: column; flex: none; min-width: 148px; }
+.am-col + .am-col { margin-left: -1px; }
+.am-tactic { display: flex; flex-direction: column; gap: 1px; min-height: 66px; padding: 8px 8px 6px; border: 1px solid var(--am-line); background: var(--am-panel); }
+.am-tactic b { color: var(--am-strong); font-size: 13px; font-weight: 700; }
+.am-tactic span { color: var(--am-muted); font-size: 11px; }
+.am-tactic em { color: var(--am-link); font-size: 11px; font-style: normal; font-weight: 600; }
+
+.am-tech { display: flex; flex-direction: column; margin-top: -1px; }
+.am-techrow { display: flex; align-items: stretch; flex: none; }
+.am-cell {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  width: 148px;
+  min-height: 30px;
+  padding: 5px 7px;
+  border: 1px solid var(--am-line);
+  background: var(--am-cell);
+  color: var(--am-text);
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.am-cell:hover { background: var(--am-cell-hover); color: var(--am-strong); }
+.am-cell:focus-visible { position: relative; z-index: 1; outline: 2px solid var(--am-link); outline-offset: -2px; }
+.am-count { color: var(--am-muted); }
+.am-cell.is-hit { background: var(--h); color: var(--hi); font-weight: 600; }
+.am-cell.is-hit .am-count { color: inherit; opacity: 0.75; }
+.am-cell.is-hit:hover { filter: brightness(0.94); }
+.theme-dark .am-cell.is-hit:hover { filter: brightness(1.12); }
+.am-tech.has-subs > .am-techrow > .am-cell { width: 136px; }
+.am-handle {
+  flex: none;
+  width: 12px;
+  margin-left: -1px;
+  padding: 0;
+  border: 1px solid var(--am-line);
+  background: var(--am-handle) linear-gradient(90deg, transparent 3px, var(--am-cell) 3px, var(--am-cell) 4px, transparent 4px, transparent 7px, var(--am-cell) 7px, var(--am-cell) 8px, transparent 8px) no-repeat center / 100% 14px;
+  cursor: pointer;
+}
+.am-handle:hover, .am-handle[aria-expanded="true"] { background-color: var(--am-handle-hover); }
+.am-subs { display: flex; flex-direction: column; }
+.am-subs .am-cell { margin-top: -1px; background: var(--am-sub); font-weight: 400; }
+.am-subs .am-cell.is-hit { background: var(--h); font-weight: 600; }
+
+/* side layout: sub-techniques open to the right of their technique, the column widens */
+.am-matrix.is-side .am-tech.is-open { flex-direction: row; align-items: flex-start; }
+.am-matrix.is-side .am-tech.is-open > .am-techrow { align-self: stretch; }
+.am-matrix.is-side .am-tech.is-open .am-subs { margin-left: -1px; }
+.am-matrix.is-side .am-subs .am-cell:first-child { margin-top: 0; }
+/* flat layout: sub-techniques underneath, indented */
+.am-matrix.is-flat .am-subs { padding-left: 14px; }
+/* flat: the columns share the full width, and cells fill their column */
+.am-matrix.is-flat .am-col { flex: 1 1 0; min-width: 124px; }
+.am-matrix.is-flat .am-cell { width: auto; min-width: 0; }
+
+.am-cell.is-flash { animation: am-flash 1.6s ease; }
+@keyframes am-flash { 0%, 60% { box-shadow: 0 0 0 3px var(--am-link); position: relative; z-index: 2; } 100% { box-shadow: 0 0 0 3px transparent; } }
+
+/* the menu when several write-ups cover a technique */
+.am-picker {
+  position: fixed;
+  z-index: 400;
+  padding: 12px 0 8px;
+  border: 1px solid var(--am-line);
+  border-radius: 6px;
+  background: var(--am-cell);
+  box-shadow: 0 12px 32px rgba(15, 23, 32, 0.22);
+  color: var(--am-text);
+  font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 13px;
+}
+.am-picker-head { display: flex; gap: 8px; align-items: baseline; padding: 0 14px; }
+.am-picker-head code { color: var(--am-link); font-size: 12px; }
+.am-picker-head b { color: var(--am-strong); }
+.am-picker p { margin: 4px 14px 6px; color: var(--am-muted); font-size: 12px; }
+.am-picker ul { margin: 0; padding: 0; list-style: none; }
+.am-picker li a { display: flex; flex-direction: column; gap: 1px; padding: 7px 14px; color: inherit; text-decoration: none; }
+.am-picker li a:hover, .am-picker li a:focus-visible { outline: none; background: var(--am-cell-hover); }
+.am-picker li span { color: var(--am-muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; }
+.am-picker li b { color: var(--am-link); font-weight: 600; }
+.am-picker li code { color: var(--am-muted); font-size: 11px; }
+.am-picker-mitre { display: block; margin: 6px 14px 0; padding-top: 8px; border-top: 1px solid var(--am-line); color: var(--am-link); font-size: 12px; text-decoration: none; }
+.am-picker-mitre:hover { text-decoration: underline; }
+
+.am-empty { color: var(--am-muted); font-style: italic; }
+
+/* ── ATT&CK tracker window: the same plain window as about-me.txt (desktop.css .dw) ── */
+.am-dw {
+  /* the desktop's window colours, repeated so the window also looks right on phones (no desktop there) */
+  --w-bg: #FFFFFF; --w-bar: #F3F3F3; --w-accent: #005FB8; --w-line: rgba(0, 0, 0, 0.08);
+  --w-text: #1B1B1B; --w-muted: #5C5C5C; --w-hover: rgba(0, 0, 0, 0.055);
+  position: relative;
+  height: clamp(520px, calc(100vh - 150px), 860px);
+  transform: none;
+  color: var(--w-text);
+  font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+.theme-dark .am-dw {
+  --w-bg: #202020; --w-bar: #2B2B2B; --w-accent: #60CDFF; --w-line: rgba(255, 255, 255, 0.08);
+  --w-text: #F2F2F2; --w-muted: #B5B5B5; --w-hover: rgba(255, 255, 255, 0.07);
+}
+.am-dw .dt-app { width: 18px; height: 18px; border-radius: 5px; color: #fff; display: inline-grid; place-items: center; background: linear-gradient(160deg, #E8AB4A, #C07A1C); }
+.am-dw .dt-app svg { width: 12px; height: 12px; }
+.am-dw .dw-body { overflow: auto; }
+.am-dw .dw-body > .am-page { flex: 1; }
+.am-dw .am-page { padding: 16px 18px 20px; font-size: 13px; --am-cell: var(--w-bg); --am-panel: var(--w-bar); }
+.am-dw .am-matrix { padding-bottom: 4px; }
+.am-dw .am-matrix.is-flat .am-col { min-width: 116px; }
+.am-dw .dw-statusbar span:first-child { margin-right: auto; }
+
+/* on the desktop it fills the space a page window gets, like the write-ups explorer */
+.dt-page .am-dw-page { max-width: none; height: 100%; margin: 0; padding: 0; }
+.dt-page .am-dw { height: 100%; }
+.dt-page:has(.am-dw.is-max) { inset: 0 0 48px 0; }
+.am-dw.is-max { position: relative; border: 0; border-radius: 0; }
+.am-dw.is-max .dw-body > * { margin: 0; }
+
+/* the menu bar holds the matrix controls, drawn like Notepad's File / Edit / View */
+.am-menubar { align-items: center; gap: 2px; padding: 2px 6px; }
+.am-seg { display: flex; align-items: center; gap: 1px; }
+.am-seg > span { padding: 4px 6px 4px 8px; color: var(--w-muted); }
+.am-seg button { padding: 4px 10px; border: 0; border-radius: 4px; background: none; color: inherit; font: inherit; cursor: default; }
+.am-seg button:hover { background: var(--w-hover); }
+.am-seg button[aria-pressed="true"] { background: var(--w-hover); color: var(--w-accent); font-weight: 600; }
+.am-seg button:focus-visible { outline: 2px solid var(--w-accent); outline-offset: -2px; }
+.am-sep { width: 1px; height: 16px; margin: 0 6px; background: var(--w-line); }
+.am-menubar .am-legend { margin-left: auto; padding-right: 6px; color: var(--w-muted); --am-line: var(--w-line);
+  --heat-1: #D4E5F7; --heat-2: #7DB0E8; --heat-3: #2A6EBB; }
+.theme-dark .am-menubar .am-legend { --heat-1: #1C3A5C; --heat-2: #2E6CB2; --heat-3: #8CC0FF; }
+
+/* the several-write-ups menu sits outside the window so nothing clips it */
+.am-pop { position: absolute; padding: 0; }
+
+@media (max-width: 900px) {
+  .am-legend { margin-left: 0; }
+}
+@media (max-width: 640px) {
+  .am-page { padding: 20px 14px 48px; }
+}
+@media (max-width: 760px) {
+  .am-seg > span, .am-sep, .am-menubar .am-legend, .am-dw .dw-statusbar span:not(:first-child) { display: none; }
+  .am-dw .am-page { padding: 10px 10px 14px; }
+}

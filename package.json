@@ -3,10 +3,15 @@
     "dev": "vite --host 127.0.0.1",
     "build": "vite build",
     "build:pages": "vite build && node scripts/prepare-pages-routes.mjs",
-    "preview": "vite preview --host 127.0.0.1"
+    "save-repos": "node scripts/save-repos.mjs",
+    "preview": "vite preview --host 127.0.0.1",
+    "save-attack": "node scripts/save-attack.mjs"
   },
   "dependencies": {
     "@vitejs/plugin-react": "latest",
+    "force-graph": "^1.52.1",
+    "github-markdown-css": "^5.9.0",
+    "mermaid": "^11.17.2",
     "react": "latest",
     "react-dom": "latest",
     "react-markdown": "^10.1.0",
