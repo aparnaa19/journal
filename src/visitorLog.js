@@ -122,6 +122,10 @@ export function startVisitorLog() {
       else if (/linkedin\.com/i.test(href)) addUnique(s.contacts, "LinkedIn");
       else if (/github\.com/i.test(href)) addUnique(s.contacts, "GitHub");
       if (/\.pdf(\?|#|$)/i.test(href)) addUnique(s.downloads, decodeURIComponent(href.split("/").pop().split(/[?#]/)[0]));
+    } else if (el.classList.contains("dt-contact")) {
+      // the Phone / Email buttons on the desktop taskbar copy to the clipboard (class is-phone / is-email)
+      const kind = [...el.classList].find(c => c.startsWith("is-"))?.slice(3);
+      if (kind) addUnique(s.contacts, `${kind.charAt(0).toUpperCase()}${kind.slice(1)} (copied)`);
     } else if (el.classList.contains("social-link") && label) {
       addUnique(s.contacts, `${label} (copied)`);
     }

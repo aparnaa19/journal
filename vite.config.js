@@ -1,4 +1,6 @@
 import { execSync } from "node:child_process";
+import { resolve } from "node:path";
+import { pathToFileURL } from "node:url";
 
 // Date each write-up first appeared in git, for the ATT&CK coverage timeline.
 // Files not committed yet count as today.
@@ -38,7 +40,25 @@ function contentDates() {
   };
 }
 
+// Plain-HTML copies of every page for readers that don't run JavaScript (AI tools, link previews).
+// The work is in scripts/static-pages.mjs, loaded by Node itself once the build is written
+// (Vite's config bundler mangles the markdown packages it uses).
+function staticPages() {
+  let outDir = "dist", root = process.cwd();
+  return {
+    name: "static-pages",
+    apply: "build",
+    configResolved(c) { outDir = c.build.outDir; root = c.root; },
+    async closeBundle() {
+      const script = pathToFileURL(resolve(root, "scripts/static-pages.mjs")).href;
+      const { writeStaticPages } = await import(script);
+      const pages = writeStaticPages({ root, outDir });
+      console.log(`static-pages: wrote ${pages.length} plain-HTML pages and llms.txt${process.env.URL ? ", sitemap.xml, robots.txt" : ""}`);
+    },
+  };
+}
+
 export default {
   base: "/",
-  plugins: [contentDates()],
+  plugins: [contentDates(), staticPages()],
 };
