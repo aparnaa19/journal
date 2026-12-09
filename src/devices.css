@@ -1,0 +1,116 @@
+/* ════════════════════════════════════════════════════════════
+   Phones, tablets and touch screens (anything that doesn't get the full desktop).
+   The app gets .is-compact there (see App in main.jsx). These rules give those screens the
+   same Windows-blue look the computer has, instead of the old burgundy pages.
+   ════════════════════════════════════════════════════════════ */
+
+/* Windows-blue accents everywhere, like the desktop windows (desktop.css .dw-about) */
+.app.is-compact {
+  --accent: #005FB8;
+  --accent-secondary: #0F6CBD;
+  --accent-muted: rgba(0, 95, 184, 0.10);
+  --accent-light: #EAF3FC;
+  --accent-border: rgba(0, 95, 184, 0.22);
+  --gold: #0F6CBD;
+  --gold-soft: rgba(15, 108, 189, 0.28);
+  background: #4A86D4;
+}
+.app.is-compact.theme-dark {
+  --accent: #60CDFF;
+  --accent-secondary: #4CC2FF;
+  --accent-muted: rgba(96, 205, 255, 0.12);
+  --accent-light: rgba(96, 205, 255, 0.10);
+  --accent-border: rgba(96, 205, 255, 0.26);
+  --gold: #60CDFF;
+  --gold-soft: rgba(96, 205, 255, 0.26);
+  background: #081A38;
+}
+
+/* the desktop wallpaper, fixed behind every page */
+.compact-wall { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+.compact-wall .dt-wall { position: absolute; inset: 0; width: 100%; height: 100%; }
+.app.is-compact .workspace { position: relative; z-index: 1; }
+
+/* the home desktop: the page already shows the wallpaper, so its own box goes away */
+.app.is-compact .dt { border-color: transparent; background: none; box-shadow: none; }
+.app.is-compact .dt > .dt-wall { display: none; }
+
+/* ── Top bar: a Windows acrylic pill instead of the dark burgundy one ── */
+.app.is-compact:not(.view-repo) .topbar-pill {
+  background: rgba(243, 243, 243, 0.86);
+  border-color: rgba(255, 255, 255, 0.6);
+  box-shadow: 0 8px 28px rgba(0, 30, 80, 0.25), 0 1px 3px rgba(0, 30, 80, 0.12);
+}
+.app.is-compact:not(.view-repo) .topbar-pill button:not(.theme-toggle) { color: #3B3B3B; }
+.app.is-compact:not(.view-repo) .topbar-pill button:not(.theme-toggle):hover { background: rgba(0, 0, 0, 0.05); color: #1B1B1B; }
+.app.is-compact:not(.view-repo) .topbar-pill button.active:not(.theme-toggle), .app.is-compact:not(.view-repo) .topbar-pill button.active:not(.theme-toggle):hover {
+  background: #FFFFFF;
+  border-color: rgba(0, 0, 0, 0.06);
+  box-shadow: 0 2px 8px rgba(0, 30, 80, 0.14);
+  color: #005FB8;
+  transform: none;
+}
+.app.is-compact:not(.view-repo) .topbar-pill button.active::before { display: none; }
+.app.is-compact:not(.view-repo) .theme-toggle { background: rgba(0, 0, 0, 0.06); border-color: rgba(0, 0, 0, 0.14); }
+.app.is-compact:not(.view-repo) .theme-toggle span { background: #005FB8; }
+.app.is-compact:not(.view-repo) .theme-toggle[aria-pressed="true"] { background: rgba(96, 205, 255, 0.22); border-color: rgba(96, 205, 255, 0.45); }
+.app.is-compact:not(.view-repo) .theme-toggle[aria-pressed="true"] span { background: #60CDFF; }
+
+.app.is-compact.theme-dark:not(.view-repo) .topbar-pill {
+  background: rgba(32, 32, 32, 0.86);
+  border-color: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.5);
+}
+.app.is-compact.theme-dark:not(.view-repo) .topbar-pill button:not(.theme-toggle) { color: #C8C8C8; }
+.app.is-compact.theme-dark:not(.view-repo) .topbar-pill button:not(.theme-toggle):hover { background: rgba(255, 255, 255, 0.07); color: #FFFFFF; }
+.app.is-compact.theme-dark:not(.view-repo) .topbar-pill button.active:not(.theme-toggle), .app.is-compact.theme-dark:not(.view-repo) .topbar-pill button.active:not(.theme-toggle):hover { background: rgba(255, 255, 255, 0.12); border-color: rgba(255, 255, 255, 0.1); color: #60CDFF; }
+.app.is-compact.theme-dark:not(.view-repo) .theme-toggle { background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.14); }
+
+/* ── Write-ups window: the same Windows colours as on the desktop (desktop.css .dt-page .xp) ── */
+.app.is-compact .xp {
+  --xp-chrome: #F3F3F3;
+  --xp-pane: #FAFAFA;
+  --xp-field: #F5F5F5;
+  --xp-line: rgba(0, 0, 0, 0.09);
+  --xp-hover: rgba(0, 0, 0, 0.04);
+  --xp-sel: rgba(0, 95, 184, 0.10);
+  --xp-sel-line: rgba(0, 95, 184, 0.35);
+  --border: rgba(20, 40, 70, 0.12);
+  box-shadow: 0 24px 60px rgba(0, 20, 60, 0.30), 0 2px 8px rgba(0, 20, 60, 0.12);
+}
+.app.is-compact.theme-dark .xp {
+  --xp-bg: #202020;
+  --xp-chrome: #1B1B1B;
+  --xp-pane: #242424;
+  --xp-field: #2C2C2C;
+  --xp-line: rgba(255, 255, 255, 0.08);
+  --xp-hover: rgba(255, 255, 255, 0.05);
+  --xp-sel: rgba(96, 205, 255, 0.14);
+  --xp-sel-line: rgba(96, 205, 255, 0.4);
+  --text: #F2F4F7;
+  --muted: rgba(226, 232, 240, 0.74);
+  --subtle: rgba(226, 232, 240, 0.52);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5), 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+.app.is-compact .xp-open:hover { box-shadow: 0 8px 20px rgba(0, 95, 184, 0.25); }
+
+/* a tap opens a file straight away on touch screens, so there is nothing to double-click */
+@media (hover: none) {
+  .xp-hint { display: none; }
+}
+
+/* the ATT&CK tracker's narrow-screen grid lives in attack.css (that file loads later) */
+
+/* ── Fingers instead of a mouse: tap targets at least ~32px, without changing the look with a mouse ── */
+@media (pointer: coarse) {
+  .xp .xp-nav-item, .xp .xp-tree-row a { min-height: 38px; }
+  .xp .xp-twisty { width: 30px; min-height: 38px; }
+  .xp .xp-address a { padding-top: 6px; padding-bottom: 6px; }
+  .xp .xp-techs a { padding: 6px 10px; }
+  .xp .xp-status-views button { min-width: 36px; min-height: 30px; }
+  .am-dw .am-handle { width: 26px; }
+  .am-dw .am-seg button { padding: 8px 12px; }
+  .back-btn { padding-top: 10px; padding-bottom: 10px; }
+  .query-copy-btn { min-height: 32px; padding-left: 12px; padding-right: 12px; }
+  .pc-group { min-height: 36px; }
+}

@@ -885,14 +885,15 @@ html:has(.app.on-desktop) { overflow: hidden; }
   padding-right: 56px;
   padding-bottom: calc(48px + 80px);
 }
-.app.on-desk-entry .back-btn {
+.app:is(.on-desk-entry, .is-compact.view-entry) .back-btn {
   color: #FFFFFF !important;
   opacity: 0.92;
   text-shadow: 0 1px 3px rgba(0, 30, 80, 0.45);
 }
 
-/* Windows-blue ink accents on the paper: ribbon, bullets, tags, links */
-.app.on-desk-entry .report-card {
+/* Windows-blue ink accents on the paper: ribbon, bullets, tags, links
+   (these notebook styles also dress write-ups on phones and tablets: .is-compact, see devices.css) */
+.app:is(.on-desk-entry, .is-compact.view-entry) .report-card {
   --accent: #0F5AA8;
   --accent-secondary: #2B74C2;
   --accent-muted: rgba(15, 90, 168, 0.08);
@@ -902,17 +903,17 @@ html:has(.app.on-desktop) { overflow: hidden; }
     0 2px 3px rgba(0, 20, 60, 0.22),
     0 30px 70px rgba(0, 25, 70, 0.45);
 }
-.app.on-desk-entry .report-card::before { box-shadow: 3px 4px 0 -1px #D9CAAB, 6px 8px 0 -2px #CDBC9A, 0 24px 50px rgba(0, 25, 70, 0.4); }
-.app.on-desk-entry .report-card::after { background: linear-gradient(90deg, #00468F 0%, #1A73C9 45%, #00468F 100%); }
-.app.on-desk-entry .report-card .mini-label:not(.tool-chip) {
+.app:is(.on-desk-entry, .is-compact.view-entry) .report-card::before { box-shadow: 3px 4px 0 -1px #D9CAAB, 6px 8px 0 -2px #CDBC9A, 0 24px 50px rgba(0, 25, 70, 0.4); }
+.app:is(.on-desk-entry, .is-compact.view-entry) .report-card::after { background: linear-gradient(90deg, #00468F 0%, #1A73C9 45%, #00468F 100%); }
+.app:is(.on-desk-entry, .is-compact.view-entry) .report-card .mini-label:not(.tool-chip) {
   color: #0F5AA8 !important;
   border-color: rgba(15, 90, 168, 0.28) !important;
   background: rgba(15, 90, 168, 0.07) !important;
 }
-.app.on-desk-entry .progress-bar { background: linear-gradient(90deg, #4CC2FF, #0F6CBD) !important; }
+.app:is(.on-desk-entry, .is-compact.view-entry) .progress-bar { background: linear-gradient(90deg, #4CC2FF, #0F6CBD) !important; }
 
 /* ── Frosted-glass notebook (Windows 11 acrylic): the wallpaper blurs through the page ── */
-.app.on-desk-entry .report-card {
+.app:is(.on-desk-entry, .is-compact.view-entry) .report-card {
   --text: #1A1F27;
   --muted: #3B4452;
   --subtle: #5A6574;
@@ -936,42 +937,42 @@ html:has(.app.on-desktop) { overflow: hidden; }
     0 2px 6px rgba(0, 20, 60, 0.10),
     0 30px 70px rgba(0, 25, 70, 0.30);
 }
-.app.theme-dark.on-desk-entry .report-card {
+.app.theme-dark:is(.on-desk-entry, .is-compact.view-entry) .report-card {
   background-color: rgba(246, 248, 252, 0.84);
   border-color: rgba(255, 255, 255, 0.35);
   box-shadow: 0 1px 0 rgba(255, 255, 255, 0.6) inset, 0 30px 70px rgba(0, 0, 0, 0.5);
 }
 /* a second sheet of glass peeking out underneath, instead of paper pages */
-.app.on-desk-entry .report-card::before {
+.app:is(.on-desk-entry, .is-compact.view-entry) .report-card::before {
   inset: 8px -6px -8px 6px;
   border-radius: 10px;
   background: rgba(255, 255, 255, 0.22);
   border: 1px solid rgba(255, 255, 255, 0.35);
   box-shadow: 0 24px 50px rgba(0, 25, 70, 0.22);
 }
-.app.on-desk-entry .markdown-entry strong { color: #10151C; }
-.app.on-desk-entry .report-card .mini-label.tool-chip {
+.app:is(.on-desk-entry, .is-compact.view-entry) .markdown-entry strong { color: #10151C; }
+.app:is(.on-desk-entry, .is-compact.view-entry) .report-card .mini-label.tool-chip {
   color: #2F3845 !important;
   background: rgba(255, 255, 255, 0.55) !important;
   border-color: rgba(20, 40, 70, 0.18) !important;
 }
-.app.on-desk-entry .markdown-entry .md-figure {
+.app:is(.on-desk-entry, .is-compact.view-entry) .markdown-entry .md-figure {
   background: rgba(255, 255, 255, 0.92);
   border-color: rgba(20, 40, 70, 0.12);
 }
-.app.on-desk-entry .data-table th { background: rgba(15, 90, 168, 0.07); }
-.app.on-desk-entry .data-table td { border-bottom-color: rgba(20, 40, 70, 0.16); }
-.app.on-desk-entry .data-table td:first-child { color: #10151C; }
-.app.on-desk-entry .data-table tbody tr:hover td { background: rgba(15, 90, 168, 0.05); }
-.app.on-desk-entry .markdown-entry :not(pre) > code {
+.app:is(.on-desk-entry, .is-compact.view-entry) .data-table th { background: rgba(15, 90, 168, 0.07); }
+.app:is(.on-desk-entry, .is-compact.view-entry) .data-table td { border-bottom-color: rgba(20, 40, 70, 0.16); }
+.app:is(.on-desk-entry, .is-compact.view-entry) .data-table td:first-child { color: #10151C; }
+.app:is(.on-desk-entry, .is-compact.view-entry) .data-table tbody tr:hover td { background: rgba(15, 90, 168, 0.05); }
+.app:is(.on-desk-entry, .is-compact.view-entry) .markdown-entry :not(pre) > code {
   background: rgba(15, 90, 168, 0.08);
   border-color: rgba(15, 90, 168, 0.18);
   color: #0E3F78;
 }
-.app.on-desk-entry .markdown-entry blockquote { border-left-color: rgba(15, 108, 189, 0.55); }
+.app:is(.on-desk-entry, .is-compact.view-entry) .markdown-entry blockquote { border-left-color: rgba(15, 108, 189, 0.55); }
 
 /* Ruled notebook lines on the glass: faint blue rules spaced to the body text, and a margin line */
-.app.on-desk-entry .report-card {
+.app:is(.on-desk-entry, .is-compact.view-entry) .report-card {
   background-image:
     linear-gradient(160deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0) 900px),
     linear-gradient(90deg, transparent 47px, rgba(214, 70, 90, 0.38) 47px, rgba(214, 70, 90, 0.38) 48px, transparent 48px),

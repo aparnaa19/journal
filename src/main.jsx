@@ -9,7 +9,8 @@ import "./styles.css";
 import { startVisitorLog } from "./visitorLog.js";
 import contentDates from "virtual:content-dates";
 import Explorer from "./Explorer.jsx";
-import Desktop, { useWide } from "./Desktop.jsx";
+import Desktop, { useWide, Wallpaper } from "./Desktop.jsx";
+import "./devices.css";
 import ThisPC from "./ThisPC.jsx";
 import GlobeGraph from "./GlobeGraph.jsx";
 
@@ -115,6 +116,8 @@ function extractCaseFacts(content) {
 }
 
 function parseEntry(content, path, caseNumber) {
+  // files checked out on Windows can have CRLF line ends; the line-by-line readers below expect LF
+  content = content.replace(/\r\n?/g, "\n");
   const slug = fileSlug(path);
   const categorySlug = fileCategorySlug(path);
   let listSummary = "";
@@ -564,7 +567,9 @@ function App() {
   const wideScreen = useWide();
 
   return (
-    <div className={`app theme-${theme} view-${route.view}${(route.view === "category" || route.view === "attack") && wideScreen ? " on-desktop" : ""}${route.view === "entry" && wideScreen ? " on-desk-entry" : ""}`}>
+    <div className={`app theme-${theme} view-${route.view}${(route.view === "category" || route.view === "attack") && wideScreen ? " on-desktop" : ""}${route.view === "entry" && wideScreen ? " on-desk-entry" : ""}${wideScreen ? "" : " is-compact"}`}>
+      {/* phones and tablets: the desktop wallpaper sits behind every page (devices.css) */}
+      {!wideScreen && <div className="compact-wall"><Wallpaper /></div>}
       <TopBar route={route} navigateTo={navigateTo} theme={theme} setTheme={setTheme} />
       <Lightbox />
       <main className="workspace">
